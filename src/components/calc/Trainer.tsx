@@ -77,7 +77,7 @@ export default function Trainer({ lang, mode, land: land0 = 'BE', auswahl: aus0,
             <button type="button" disabled={idx >= liste.length - 1} onClick={() => setIdx((i) => Math.min(liste.length - 1, i + 1))} className="h-11 flex-1 rounded-lg bg-accent-700 px-4 text-sm font-semibold text-white disabled:opacity-40">{t.weiter}</button>
           </div>
         </div>
-        <div data-resultat aria-live="polite" className="h-fit rounded-lg border-t-4 border-accent-500 bg-navy-50 p-4 sm:p-5">
+        <div data-resultat aria-live="polite" className="h-fit lg:sticky lg:top-20 rounded-lg border-t-4 border-accent-500 bg-navy-50 p-4 sm:p-5">
           <p className="text-sm font-medium text-navy-700">{t.ergebnis}</p>
           <p className="tabular-nums mt-1 text-[2.3rem] font-bold leading-tight text-navy-900">{richtig} / {mode === 'probe' ? liste.length : beantwortet.length}</p>
           <p className="mt-1 text-sm text-navy-700">{beantwortet.length} {t.beantwortet}{fertig ? ` · ${lid ? (richtig >= P.test.bestehen ? t.lidVoll : richtig >= P.test.lidBestehen ? `${t.lidKurs} ${P.test.bestehen - richtig}` : t.nicht) : richtig >= P.test.bestehen ? t.bestanden : t.nicht}` : ''}</p>

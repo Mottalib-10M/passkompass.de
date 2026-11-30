@@ -24,10 +24,12 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
 const partial = lang === 'tr' || lang === 'ar';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
+  <Fragment slot="bandeau">
   <header class="mb-4">
     <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
   </header>
+  </Fragment>
   <div data-outil data-chrome><Tool kind="probe" lang={lang} arg={{ land: lang === 'de' ? 'NW' : 'BE' }} idPrefix="home" /></div>
   <dl data-chrome class="limits my-6 text-sm">
     {x.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}

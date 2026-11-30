@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources and checks`} description="Where the questions, answers, periods and fees come from, how we work out answers without an official key, when we check and what happens when something is wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Editorial policy and corrections</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>Learning a wrong answer or planning around an outdated deadline costs time and money. This page says where everything comes from and what happens when something is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} is responsible for the content and calculators. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Primary sources only</h2>

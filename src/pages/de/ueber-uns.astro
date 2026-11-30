@@ -14,8 +14,8 @@ const description = 'Passkompass wird von Radif Partners herausgegeben: der amtl
 const s = (k: string, t: string) => srcLink(k, lang, t);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Über uns', path }])]} breadcrumbs={[{ label: 'Über uns' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Über {SITE_NAMES[lang]}</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Über {SITE_NAMES[lang]}</h1>
     <p>{AUTHOR_DESC.de}</p>
     <h2>Warum es diese Seite gibt</h2>
     <p>Wer nach dem Einbürgerungstest sucht, findet vor allem zwei Arten von Seiten. Die eine zeigt die Fragen, aber ohne Erklärung, ohne Bezug zum eigenen Bundesland oder hinter einer Anmeldung. Die andere erklärt die Einbürgerung, rechnet aber nicht aus, ab wann man selbst den Antrag stellen kann, und ist oft noch auf dem Stand vor der Reform oder vor der Abschaffung der Einbürgerung nach drei Jahren.</p>

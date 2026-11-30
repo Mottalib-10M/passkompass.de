@@ -16,8 +16,8 @@ const d = (x: string) => displayDate(x, 'de-DE');
 const bilder = K.FRAGEN.filter((f) => f.b).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Methode', description, path, lang }), breadcrumbSchema([{ name: 'Start', path: route('home', lang) }, { name: 'Methode', path }])]} breadcrumbs={[{ label: 'Methode' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Wie Passkompass arbeitet</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Wie Passkompass arbeitet</h1>
     <p>Alles auf dieser Seite stammt aus zwei Arten von Quellen: dem amtlichen Fragenkatalog und den Gesetzestexten. Was Sie in den Übungstest oder den Rechner eingeben, verlässt Ihren Browser nicht. Stand der Gesetzeslesung: {d(P.retrieved_at)}.</p>
     <h2>Der Fragenkatalog</h2>
     <p>Grundlage ist der <Fragment set:html={s('bamf-katalog', 'Gesamtfragenkatalog des BAMF')} /> mit Stand vom {d(P.katalog.stand)}: {P.katalog.allgemein} allgemeine Fragen und {P.katalog.proLand} Fragen für jedes der 16 Länder, zusammen {P.katalog.fragen} Fragen, die ein Prüfling sehen kann. Der Katalog ist Anlage 1 der <Fragment set:html={s('einbtestv', 'Einbürgerungstestverordnung')} /> und als amtliches Werk nach § 5 des Urheberrechtsgesetzes frei. Die auf gesetze-im-internet.de veröffentlichte Fassung der Anlage nennt bei den Fragen 72 (Bundeskanzler) und 73 (größte Fraktionen) noch den Stand vor der Bundestagswahl 2025; wir geben die neuere Fassung des BAMF wieder.</p>

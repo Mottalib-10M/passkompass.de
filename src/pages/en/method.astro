@@ -16,8 +16,8 @@ const d = (x: string) => displayDate(x, 'en-GB');
 const bilder = K.FRAGEN.filter((f) => f.b).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Method', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">How Passkompass works</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>How Passkompass works</h1>
     <p>Everything on this site comes from two kinds of source: the official question catalogue and the text of the law. Nothing you enter in the mock exam or the calculator leaves your browser. Laws last read on {d(P.retrieved_at)}.</p>
     <h2>The question catalogue</h2>
     <p>The basis is <Fragment set:html={s('bamf-katalog', 'BAMF’s complete question catalogue')} />, dated {d(P.katalog.stand)}: {P.katalog.allgemein} general questions and {P.katalog.proLand} for each of the 16 states, {P.katalog.fragen} questions a candidate can face. The catalogue is annex 1 to the <Fragment set:html={s('einbtestv', 'Citizenship Test Ordinance')} />, an official work that is free under section 5 of the German Copyright Act. The version of the annex published on gesetze-im-internet.de still reflects the situation before the 2025 federal election in questions 72 (chancellor) and 73 (largest groups); we reproduce BAMF’s newer version.</p>
