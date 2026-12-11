@@ -135,7 +135,8 @@ def main():
     if changes and not init:
         sys.exit(2)
     out = {'_lisezmoi': 'Empreintes des sources officielles, écrites par scripts/update-data.py. Ne pas éditer à la main.',
-           'geprueft_am': date.today().isoformat(), 'quellen': new}
+           # Date « Gesetze geprüft am » du site : avancée seulement si toutes les sources ont été lues.
+           'geprueft_am': old.get('geprueft_am') if errors and not init else date.today().isoformat(), 'quellen': new}
     json.dump(out, open(STAND, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(STAND, 'a').write('\n')
 
