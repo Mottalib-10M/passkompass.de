@@ -1,0 +1,7 @@
+[
+  {"page": "/de/blaue-karte-gehalt/", "chiffre": "Mindestgehalt Blaue Karte 2027 (53.100 € / 48.108,60 €, aus BBG 106.200 €) ; publication au BGBl et Bekanntmachung BMI à lire, puis passer le simulateur sur params-2027.json au 1er janvier 2027", "source": "Sozialversicherungsrechengrößen-Verordnung 2027, Bundesgesetzblatt ; Bekanntmachung BMI", "relireLe": "2026-12-20"},
+  {"page": "/en/eu-blue-card-germany-salary/", "chiffre": "EU Blue Card minimum salary 2027", "source": "Sozialversicherungsrechengrößen-Verordnung 2027, Bundesgesetzblatt", "relireLe": "2026-12-20"},
+  {"page": "/de/", "chiffre": "Einbürgerungstest 2027: keine Änderung beschlossen (33 Fragen, 17, 25 €) ; vaut aussi pour /en/, /tr/, /ar/", "source": "EinbTestV, gesetze-im-internet.de ; BAMF Gesamtfragenkatalog", "relireLe": "2027-01-15"},
+  {"page": "/de/einbuergerung-kosten/", "chiffre": "Einbürgerung Kosten 2027: 255 € / 51 € unverändert ; vaut aussi pour /en/german-citizenship-fees/", "source": "§ 38 StAG, gesetze-im-internet.de", "relireLe": "2027-01-15"},
+  {"page": "/de/einbuergerungstest-fragen/", "chiffre": "Frage 75 (Staatsoberhaupt) : fin du mandat du Bundespräsident en mars 2027, réponse et catalogue BAMF à relire", "source": "BAMF Gesamtfragenkatalog (Stand)", "relireLe": "2027-03-20"}
+]

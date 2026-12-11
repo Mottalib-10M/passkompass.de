@@ -8,6 +8,7 @@ import { resolve } from './tool-types';
 import { formatMoney, formatNumber, type Lang } from './format';
 import { einbuergerung, kosten, niederlassung, blauSchwellen, ym, monthsBetween, type Titel, type Deutsch, type Unterhalt, type Strafe, type NeWeg } from './engine/einbuergerung';
 import P from '../data/params-2026.json';
+import P27 from '../data/params-2027.json';
 import { LAST_UPDATED } from '../data/site-config';
 
 export type Args = Record<string, number | string>;
@@ -171,7 +172,7 @@ function ne(l: Lang, arg?: Args): ToolSpec {
 const addM = (a: string, k: number) => { const [y, m] = a.split('-').map(Number); const t = y * 12 + m - 1 + k; return ym(Math.floor(t / 12), (t % 12) + 1); };
 
 function blau(l: Lang, arg?: Args): ToolSpec {
-  const S = blauSchwellen();
+  const S = blauSchwellen(), S27 = blauSchwellen({ ...P.blau, ...P27.blau });
   return {
     inputs: [
       { id: 'g', label: T(l, 'Bruttojahresgehalt laut Vertrag', 'Gross annual salary in the contract'), def: Number(arg?.g ?? 52000), max: 1000000, unit: '€' },
@@ -188,7 +189,7 @@ function blau(l: Lang, arg?: Args): ToolSpec {
           [T(l, 'Pro Monat bei 12 Gehältern', 'Per month over 12 salaries'), eur(grenze / 12, l, 2)],
           [T(l, 'Niederlassungserlaubnis nach', 'Settlement permit after'), T(l, `${num(P.ne.blauMonate, l)} Monaten, mit B1 nach ${num(P.ne.blauMonateB1, l)}`, `${num(P.ne.blauMonate, l)} months, ${num(P.ne.blauMonateB1, l)} with B1`)],
         ],
-        note: T(l, `Berechnet nach § 18g AufenthG aus der Beitragsbemessungsgrenze ${S.jahr} der Rentenversicherung (${eur(S.bbg, l)}). Mit der niedrigeren Grenze muss die Bundesagentur für Arbeit zustimmen. Die Werte für ${S.jahr + 1} sind noch nicht veröffentlicht.`, `Computed under s. 18g AufenthG from the ${S.jahr} pension contribution ceiling (${eur(S.bbg, l)}). The lower threshold needs the Federal Employment Agency’s approval. Values for ${S.jahr + 1}: not yet published.`),
+        note: T(l, `Berechnet nach § 18g AufenthG aus der Beitragsbemessungsgrenze ${S.jahr} der Rentenversicherung (${eur(S.bbg, l)}). Mit der niedrigeren Grenze muss die Bundesagentur für Arbeit zustimmen. Ab 1. Januar ${S27.jahr}: ${eur(S27.regel, l)} (Regelfall) und ${eur(S27.engpass, l, 2)} (Engpassberufe, Berufseinsteiger), berechnet aus der Beitragsbemessungsgrenze ${S27.jahr} von ${eur(S27.bbg, l)} (Bundesrat, 20. November 2026).`, `Computed under s. 18g AufenthG from the ${S.jahr} pension contribution ceiling (${eur(S.bbg, l)}). The lower threshold needs the Federal Employment Agency’s approval. From 1 January ${S27.jahr}: ${eur(S27.regel, l)} (standard) and ${eur(S27.engpass, l, 2)} (shortage occupations, recent graduates), computed from the ${S27.jahr} contribution ceiling of ${eur(S27.bbg, l)} (Bundesrat, 20 November 2026).`),
       };
     },
   };

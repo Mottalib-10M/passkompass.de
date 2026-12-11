@@ -1,11 +1,11 @@
 {
  "_lisezmoi": "Empreintes des sources officielles, écrites par scripts/update-data.py. Ne pas éditer à la main.",
- "geprueft_am": "2026-10-22",
+ "geprueft_am": "2026-12-11",
  "quellen": {
   "bamf-katalog": {
    "url": "https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html",
-   "sha256": "b0c06d65ce5be74d14682be27bb538697278fcb2775ec777ecc07092730c8f4a",
-   "zeichen": 94293,
+   "sha256": "087ebcb3fc7b50573d0e98a34f9e311b3d5f8665c78f3dac898f3ebe140d4c38",
+   "zeichen": 22,
    "pdf": "https://www.BAMF.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.pdf?__blob=publicationFile&v=23",
    "stand": "2025-05-07"
   },
@@ -89,6 +89,11 @@
    "sha256": "9277d5521efdf7047abf7dc9b8f3729775db29477cecc2315a247409c9fff138",
    "zeichen": 2131
   },
+  "drv-bbg-2027": {
+   "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/261120-sv-rechengroessen-vo-2027.html",
+   "sha256": "c7bfe15a0ff51a057aca2b2def1f152b02a255c381bbe2e4e85ac29f7241862e",
+   "zeichen": 1434
+  },
   "freising": {
    "url": "https://www.kreis-freising.de/fileadmin/user_upload/Aemter/Personenstand_und_Staatsangehoerigkeit/Voraussetzungen_f%C3%BCr_die_Einb%C3%BCrgerung__Stand_01.01.2026_.pdf",
    "sha256": "3a758ebe024d2fc4f8899360b337e57e29ba49ccd81900091414bf255788ee3d",
@@ -97,7 +102,8 @@
   "berlin-lea": {
    "url": "https://service.berlin.de/dienstleistung/318998/",
    "sha256": "6f56716f7a952b61e8c41af9349b5d39eaead87baccb310e1f7656b8af51422a",
-   "zeichen": 19050
+   "zeichen": 19050,
+   "nicht_erreichbar_seit": "2026-12-11"
   },
   "stag30": {
    "url": "https://www.gesetze-im-internet.de/stag/__30.html",
@@ -116,7 +122,7 @@
   },
   "bamf-lid": {
    "url": "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/Abschlusspruefung/abschlusspruefung-node.html",
-   "sha256": "a2933c6850c6899b87d6407dd306896677a8a6d2a43134b1894a065c56e33d65",
+   "sha256": "8ffd73f374de58844d427aff9afc0e43be40e34d900ed6f375e2c56a97282927",
    "zeichen": 7653
   },
   "intv17": {
@@ -126,8 +132,7 @@
   },
   "hamburg-einb": {
    "url": "https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/aemter/amt-fuer-migration/einbuergerungsangelegenheiten",
-   "sha256": "5bbb4f8dc5c34d9c099112515e8b0197ca1dc6a818ecafd6e9f10f727d1d17b1",
-   "zeichen": 3107
+   "nur_erreichbarkeit": true
   },
   "aufenthg78": {
    "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__78.html",

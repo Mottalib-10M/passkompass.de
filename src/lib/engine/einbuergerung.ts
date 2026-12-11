@@ -120,8 +120,7 @@ export function niederlassung(x: NeInput): NeResult {
 }
 
 /** Seuils de salaire de la Blaue Karte (§ 18g AufenthG) : pourcentages de la Beitragsbemessungsgrenze. */
-export function blauSchwellen() {
-  const B = P.blau;
+export function blauSchwellen(B: { bbg: number; regel: number; engpass: number; jahr: number } = P.blau) {
   const r = (x: number) => Math.round(x * 100) / 100;
   return { regel: r(B.bbg * B.regel), engpass: r(B.bbg * B.engpass), bbg: B.bbg, jahr: B.jahr };
 }

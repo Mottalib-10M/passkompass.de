@@ -17,15 +17,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install pypdf
+      # Version figée : le texte extrait d'un PDF change d'une version de pypdf à l'autre.
+      - run: pip install pypdf==6.9.2
       - id: quellen
-        run: python3 scripts/update-data.py
+        run: set -o pipefail; python3 scripts/update-data.py | tee bericht.txt
+      # Un seul issue ouvert « Quelle geändert » : on le complète au lieu d'en ouvrir un par semaine.
       - name: Issue bei geänderter Quelle
         if: failure() && steps.quellen.outcome == 'failure'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          python3 scripts/update-data.py > bericht.txt || true
-          gh issue create --title "Quelle geändert ($(date -I))" --body-file bericht.txt
+          nr=$(gh issue list --state open --search 'in:title "Quelle geändert"' --json number --jq '.[0].number')
+          if [ -n "$nr" ]; then gh issue comment "$nr" --body-file bericht.txt
+          else gh issue create --title "Quelle geändert" --body-file bericht.txt; fi
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm ci --legacy-peer-deps

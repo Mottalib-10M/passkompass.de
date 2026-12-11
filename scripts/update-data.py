@@ -21,19 +21,30 @@ Usage :
 Sources sans API : pages HTML de gesetze-im-internet.de (format stable, un paragraphe par page) et PDF du BAMF.
 Aucune page d'un site concurrent n'est lue.
 """
-import hashlib, html, json, os, re, sys, urllib.request
+import hashlib, html, json, os, re, sys, time, urllib.request
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARAMS = os.path.join(ROOT, 'src', 'data', 'params-2026.json')
 STAND = os.path.join(ROOT, 'src', 'data', 'quellen-stand.json')
-UA = 'Mozilla/5.0 (compatible; Passkompass-Quellenpruefung; +https://passkompass.de/de/methode/)'
+# Agent de navigateur : la page HTML du catalogue BAMF et service.berlin.de coupaient la connexion à l'ancien agent.
+UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+# Pages de service sans chiffre repris par le site : leurs avis temporaires changent sans cesse (8 échecs sur 8
+# jusqu'au 2026-12-07). On vérifie seulement qu'elles répondent.
+NUR_ERREICHBAR = {'berlin-lea', 'hamburg-einb'}
+# Une source injoignable aussi longtemps ne se contrôle plus : la tâche échoue au lieu de passer en silence.
+MAX_TAGE_NICHT_ERREICHBAR = 21
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read(), r.headers.get('Content-Type', '')
+    for versuch in range(3):  # 20 s puis deux nouveaux essais (gesetze-im-internet.de expire souvent depuis GitHub)
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'de-DE,de;q=0.9'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read(), r.headers.get('Content-Type', '')
+        except Exception:
+            if versuch == 2: raise
+            time.sleep(5)
 
 
 def text_of(raw, ctype, url):
@@ -77,7 +88,15 @@ def main():
             raw, ctype = fetch(url)
         except Exception as e:  # une source injoignable ne bloque pas les autres
             errors.append(f'{key}: {url} nicht erreichbar ({e})')
-            if key in old['quellen']: new[key] = old['quellen'][key]
+            prev = old['quellen'].get(key)
+            if prev:
+                seit = prev.get('nicht_erreichbar_seit', date.today().isoformat())
+                new[key] = {**prev, 'nicht_erreichbar_seit': seit}
+                if (date.today() - date.fromisoformat(seit)).days >= MAX_TAGE_NICHT_ERREICHBAR:
+                    changes.append(f'{key}: seit {seit} nicht erreichbar, also nicht geprüft – {url}')
+            continue
+        if key in NUR_ERREICHBAR:
+            new[key] = {'url': url, 'nur_erreichbarkeit': True}
             continue
         if key == 'bamf-katalog' and raw[:4] != b'%PDF':
             # La page du BAMF renvoie au PDF (…pdf?__blob=publicationFile&v=N) : c'est lui qu'on relit.
@@ -86,10 +105,16 @@ def main():
                 pdf_url = html.unescape(m.group(1))
                 raw, ctype = fetch(pdf_url)
         txt = text_of(raw, ctype, url)
+        if key == 'bamf-katalog':
+            # Le texte extrait du PDF varie avec la version de pypdf (faux changements en CI) : l'empreinte ne porte
+            # que sur la date « Stand » et le numéro de version du PDF publié par le BAMF.
+            v = re.search(r'[?&]v=(\d+)', pdf_url) if 'pdf_url' in locals() else None
+            stand = katalog_stand(txt)
+            txt = f"Stand {stand}; v={v.group(1) if v else '?'}"
         entry = {'url': url, 'sha256': hashlib.sha256(txt.encode('utf-8')).hexdigest(), 'zeichen': len(txt)}
         if key == 'bamf-katalog':
             entry['pdf'] = pdf_url if 'pdf_url' in locals() else None
-            entry['stand'] = katalog_stand(txt)
+            entry['stand'] = stand
             if entry['stand'] and entry['stand'] != params['katalog']['stand']:
                 changes.append(f"{key}: neuer Katalogstand {entry['stand']} (Seite: {params['katalog']['stand']})")
         prev = old['quellen'].get(key)
