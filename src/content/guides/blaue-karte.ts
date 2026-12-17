@@ -10,7 +10,7 @@ const SAMPLE = [48000, 52000];
 export default defineGuide({
   id: 'blaue-karte', group: 'aufenthalt', order: 120,
   tool: 'blau',
-  related: ['niederlassungserlaubnis', 'voraussetzungen', 'ehepartner', 'kosten'],
+  related: ['blaue-karte-2027', 'niederlassungserlaubnis', 'voraussetzungen', 'ehepartner', 'kosten'],
   sources: ['aufenthg18g', 'drv-bbg', 'drv-bbg-2027', 'aufenthg18c', 'stag10'],
   de: {
     slug: 'blaue-karte-gehalt',
@@ -35,6 +35,7 @@ ${h.table(['Fall', 'Anteil', 'Bruttojahresgehalt ' + B.jahr, 'pro Monat'], [
 ], 'Gehaltsgrenzen der Blauen Karte EU, berechnet aus der Beitragsbemessungsgrenze.', ['l', 'r', 'r', 'r'])}
 <p>Ein Angebot von ${h.eur(SAMPLE[0])} reicht also nur in einem Engpassberuf oder für Berufseinsteiger, eines von ${h.eur(SAMPLE[1])} in jedem Fall. In Engpassberufen prüft die Bundesagentur für Arbeit zusätzlich, ob die Arbeitsbedingungen denen vergleichbarer deutscher Beschäftigter entsprechen.</p>
 ${h.mini('blau', { p: ['g', 'eng'], d: { g: SAMPLE[0] }, t: 'Reicht Ihr Gehalt?' })}
+<p>Die Grenzen ab 1. Januar ${S27.jahr} und den Vergleich mit ${B.jahr} zeigt die Seite ${h.a('blaue-karte-2027', 'Blaue Karte Gehalt ' + S27.jahr)}.</p>
 <h2>Von der Blauen Karte zum deutschen Pass</h2>
 <p>Die Blaue Karte wird für die Dauer des Arbeitsvertrags plus drei Monate erteilt, höchstens für vier Jahre. Danach führen zwei Wege weiter. Die Niederlassungserlaubnis nach ${h.src('aufenthg18c', '§ 18c Abs. 2 AufenthG')} kommt nach ${h.n(N.blauMonate)} Monaten Beschäftigung mit Blauer Karte und einfachen Deutschkenntnissen, mit B1 nach ${h.n(N.blauMonateB1)} Monaten; Einzelheiten unter ${h.a('niederlassungserlaubnis', 'Niederlassungserlaubnis')}. Die Einbürgerung nach ${h.src('stag10', '§ 10 StAG')} ist nach ${h.n(E.jahre)} Jahren möglich, und die Blaue Karte zählt dabei als zulässiger Titel.</p>
 <p>Ein typischer Verlauf: Einreise mit Blauer Karte, Deutschkurs bis B1 im ersten Jahr, Niederlassungserlaubnis nach ${h.n(N.blauMonateB1)} Monaten, Einbürgerungstest im vierten Jahr, Antrag auf Einbürgerung nach ${h.n(E.jahre)} Jahren. Den Antragsmonat für Ihren Fall nennt der ${h.a('voraussetzungen', 'Rechner zu den Voraussetzungen')}.</p>
@@ -67,6 +68,7 @@ ${h.table(['Case', 'Share', 'Gross annual salary ' + B.jahr, 'Per month'], [
 ], 'EU Blue Card salary thresholds, derived from the contribution ceiling.', ['l', 'r', 'r', 'r'])}
 <p>An offer of ${h.eur(SAMPLE[0])} is therefore only enough in a shortage occupation or for recent graduates, while ${h.eur(SAMPLE[1])} is enough in any case. In shortage occupations the Federal Employment Agency also checks that working conditions match those of comparable German employees.</p>
 ${h.mini('blau', { p: ['g', 'eng'], d: { g: SAMPLE[0] }, t: 'Is your salary enough?' })}
+<p>The thresholds from 1 January ${S27.jahr} and the comparison with ${B.jahr} are on the page ${h.a('blaue-karte-2027', 'EU Blue Card salary ' + S27.jahr)}.</p>
 <h2>From Blue Card to German passport</h2>
 <p>The Blue Card is issued for the length of the employment contract plus three months, up to four years. Two routes lead on from there. The settlement permit under ${h.src('aufenthg18c', 'section 18c(2)')} comes after ${h.n(N.blauMonate)} months of Blue Card employment with basic German, or ${h.n(N.blauMonateB1)} months with B1; see ${h.a('niederlassungserlaubnis', 'settlement permit')}. Naturalisation under ${h.src('stag10', 'section 10 StAG')} is possible after ${h.n(E.jahre)} years, and the Blue Card counts as a qualifying title.</p>
 <p>A typical path: arrive on a Blue Card, reach B1 in the first year, settlement permit after ${h.n(N.blauMonateB1)} months, citizenship test in year four, citizenship application after ${h.n(E.jahre)} years. The ${h.a('voraussetzungen', 'requirements calculator')} gives your own month to apply.</p>

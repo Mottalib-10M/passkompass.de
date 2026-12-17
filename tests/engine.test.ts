@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { einbuergerung, kosten, niederlassung, blauSchwellen, addMonths, monthsBetween, bestanden, type EinbInput } from '../src/lib/engine/einbuergerung';
 import F from '../src/data/fragen.json';
+import P from '../src/data/params-2026.json';
+import P27 from '../src/data/params-2027.json';
+import { runTool } from '../src/lib/tool-specs';
 import { probetest, LAENDER } from '../src/lib/fragen';
 
 const base: EinbInput = { seit: '2021-03', titel: 'arbeit', eheMitDeutschem: null, deutsch: 'b1', test: true, unterhalt: 'eigen', strafe: 'keine' };
@@ -62,6 +65,18 @@ describe('Niederlassungserlaubnis', () => {
 
 describe('Blaue Karte 2026', () => {
   it('50 % et 45,3 % de 101 400 €', () => { const s = blauSchwellen(); expect(s.regel).toBe(50700); expect(s.engpass).toBe(45934.2); });
+});
+
+describe('Blaue Karte 2027', () => {
+  // Calcul à la main : 106 200 × 0,5 = 53 100 ; 106 200 × 0,453 = 48 108,60 (BBG 2027, Bundesrat 20/11/2026).
+  it('50 % et 45,3 % de 106 200 €', () => { const s = blauSchwellen({ ...P.blau, ...P27.blau }); expect(s.regel).toBe(53100); expect(s.engpass).toBe(48108.6); });
+  it('le simulateur accepte 2027, et 2026 donne le même résultat qu\'avant', () => {
+    expect(runTool('blau', 'de', undefined, { g: 50000, jahr: '2027', eng: 'nein' }).value).toMatch(/53\.100/);
+    expect(runTool('blau', 'de', undefined, { g: 50000, jahr: '2027', eng: 'ja' }).label).toBe('Gehaltsgrenze 2027');
+    expect(runTool('blau', 'de', undefined, { g: 50000, jahr: '2027', eng: 'ja' }).rows?.[1]?.[1]).toMatch(/48\.108,60/);
+    expect(runTool('blau', 'de', undefined, { g: 50000, jahr: '2026', eng: 'nein' }).rows?.[0]?.[1]).toMatch(/50\.700/);
+    expect(runTool('blau', 'de', undefined, { g: 50000, jahr: '2026', eng: 'nein' }).label).toBe('Gehaltsgrenze 2026');
+  });
 });
 
 describe('catalogue', () => {

@@ -176,20 +176,24 @@ function blau(l: Lang, arg?: Args): ToolSpec {
   return {
     inputs: [
       { id: 'g', label: T(l, 'Bruttojahresgehalt laut Vertrag', 'Gross annual salary in the contract'), def: Number(arg?.g ?? 52000), max: 1000000, unit: '€' },
+      // Année des seuils : 2027 dès janvier 2027 (HEUTE = mois de mise à jour), 2026 reste choisissable.
+      { kind: 'choice', id: 'jahr', label: T(l, 'Grenzen für das Jahr', 'Thresholds for the year'), def: String(arg?.jahr ?? (HEUTE >= `${S27.jahr}-01` ? S27.jahr : S.jahr)), options: [S, S27].map((x) => ({ value: String(x.jahr), label: String(x.jahr) })) },
       { kind: 'choice', id: 'eng', label: T(l, 'Engpassberuf oder Abschluss vor höchstens 3 Jahren?', 'Shortage occupation or degree at most 3 years old?'), def: String(arg?.eng ?? 'nein'), options: [{ value: 'ja', label: T(l, 'Ja', 'Yes') }, { value: 'nein', label: T(l, 'Nein', 'No') }] },
     ],
     run: (v) => {
-      const g = n(v, 'g'), eng = s(v, 'eng') === 'ja', grenze = eng ? S.engpass : S.regel, diff = g - grenze;
+      const J = s(v, 'jahr') === String(S27.jahr) ? S27 : S;
+      const g = n(v, 'g'), eng = s(v, 'eng') === 'ja', grenze = eng ? J.engpass : J.regel, diff = g - grenze;
       return {
-        label: T(l, `Gehaltsgrenze ${S.jahr}`, `Salary threshold ${S.jahr}`), value: eur(grenze, l, eng ? 2 : 0),
+        label: T(l, `Gehaltsgrenze ${J.jahr}`, `Salary threshold ${J.jahr}`), value: eur(grenze, l, eng ? 2 : 0),
         sub: diff >= 0 ? T(l, `Ihr Gehalt liegt ${eur(diff, l)} darüber.`, `Your salary is ${eur(diff, l)} above it.`) : T(l, `Es fehlen ${eur(-diff, l)} im Jahr.`, `You are ${eur(-diff, l)} a year short.`),
         rows: [
-          [T(l, 'Regelgrenze (50 % der Beitragsbemessungsgrenze)', 'Standard threshold (50% of the contribution ceiling)'), eur(S.regel, l)],
-          [T(l, 'Engpass und Berufseinsteiger (45,3 %)', 'Shortage and recent graduates (45.3%)'), eur(S.engpass, l, 2)],
+          [T(l, 'Regelgrenze (50 % der Beitragsbemessungsgrenze)', 'Standard threshold (50% of the contribution ceiling)'), eur(J.regel, l)],
+          [T(l, 'Engpass und Berufseinsteiger (45,3 %)', 'Shortage and recent graduates (45.3%)'), eur(J.engpass, l, 2)],
           [T(l, 'Pro Monat bei 12 Gehältern', 'Per month over 12 salaries'), eur(grenze / 12, l, 2)],
           [T(l, 'Niederlassungserlaubnis nach', 'Settlement permit after'), T(l, `${num(P.ne.blauMonate, l)} Monaten, mit B1 nach ${num(P.ne.blauMonateB1, l)}`, `${num(P.ne.blauMonate, l)} months, ${num(P.ne.blauMonateB1, l)} with B1`)],
         ],
-        note: T(l, `Berechnet nach § 18g AufenthG aus der Beitragsbemessungsgrenze ${S.jahr} der Rentenversicherung (${eur(S.bbg, l)}). Mit der niedrigeren Grenze muss die Bundesagentur für Arbeit zustimmen. Ab 1. Januar ${S27.jahr}: ${eur(S27.regel, l)} (Regelfall) und ${eur(S27.engpass, l, 2)} (Engpassberufe, Berufseinsteiger), berechnet aus der Beitragsbemessungsgrenze ${S27.jahr} von ${eur(S27.bbg, l)} (Bundesrat, 20. November 2026).`, `Computed under s. 18g AufenthG from the ${S.jahr} pension contribution ceiling (${eur(S.bbg, l)}). The lower threshold needs the Federal Employment Agency’s approval. From 1 January ${S27.jahr}: ${eur(S27.regel, l)} (standard) and ${eur(S27.engpass, l, 2)} (shortage occupations, recent graduates), computed from the ${S27.jahr} contribution ceiling of ${eur(S27.bbg, l)} (Bundesrat, 20 November 2026).`),
+        note: J === S27 ? T(l, `Berechnet nach § 18g AufenthG aus der Beitragsbemessungsgrenze ${S27.jahr} der Rentenversicherung von ${eur(S27.bbg, l)} (Bundesrat, 20. November 2026). Mit der niedrigeren Grenze muss die Bundesagentur für Arbeit zustimmen. Bis 31. Dezember ${S.jahr}: ${eur(S.regel, l)} (Regelfall) und ${eur(S.engpass, l, 2)} (Engpassberufe, Berufseinsteiger).`, `Computed under s. 18g AufenthG from the ${S27.jahr} pension contribution ceiling of ${eur(S27.bbg, l)} (Bundesrat, 20 November 2026). The lower threshold needs the Federal Employment Agency’s approval. Until 31 December ${S.jahr}: ${eur(S.regel, l)} (standard) and ${eur(S.engpass, l, 2)} (shortage occupations, recent graduates).`)
+          : T(l, `Berechnet nach § 18g AufenthG aus der Beitragsbemessungsgrenze ${S.jahr} der Rentenversicherung (${eur(S.bbg, l)}). Mit der niedrigeren Grenze muss die Bundesagentur für Arbeit zustimmen. Ab 1. Januar ${S27.jahr}: ${eur(S27.regel, l)} (Regelfall) und ${eur(S27.engpass, l, 2)} (Engpassberufe, Berufseinsteiger), berechnet aus der Beitragsbemessungsgrenze ${S27.jahr} von ${eur(S27.bbg, l)} (Bundesrat, 20. November 2026).`, `Computed under s. 18g AufenthG from the ${S.jahr} pension contribution ceiling (${eur(S.bbg, l)}). The lower threshold needs the Federal Employment Agency’s approval. From 1 January ${S27.jahr}: ${eur(S27.regel, l)} (standard) and ${eur(S27.engpass, l, 2)} (shortage occupations, recent graduates), computed from the ${S27.jahr} contribution ceiling of ${eur(S27.bbg, l)} (Bundesrat, 20 November 2026).`),
       };
     },
   };

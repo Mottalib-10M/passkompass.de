@@ -38,14 +38,14 @@ describe('fichiers de contenu', () => {
       it('titre 50-60, terme clé d’abord, année, unique', () => {
         expect(x.title.length, x.title).toBeGreaterThanOrEqual(50);
         expect(x.title.length, x.title).toBeLessThanOrEqual(60);
-        expect(x.title).toMatch(/2026/);
+        expect(x.title).toMatch(x.id.endsWith('-2027') ? /2027/ : /2026/);
         expect(x.title).not.toMatch(/^(How|What|When|Why|Is|Are|Do|Does|Can|Should|Calculator|Simulator|Wie|Was|Wann|Warum|Welche|Kann|Muss|Rechner|Deutschland|Ist)\b/);
         expect(titles.get(x.title)).toBe(1);
       });
       it('description 150-160, année, unique', () => {
         expect(x.description.length, x.description).toBeGreaterThanOrEqual(150);
         expect(x.description.length, x.description).toBeLessThanOrEqual(160);
-        expect(x.description).toMatch(/2026/);
+        expect(x.description).toMatch(x.id.endsWith('-2027') ? /2027/ : /2026/);
         expect(descs.get(x.description)).toBe(1);
       });
       it('résumé : un paragraphe de 120 mots ou plus', () => {

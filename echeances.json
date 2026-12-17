@@ -3,5 +3,6 @@
   {"page": "/en/eu-blue-card-germany-salary/", "chiffre": "EU Blue Card minimum salary 2027", "source": "Sozialversicherungsrechengrößen-Verordnung 2027, Bundesgesetzblatt", "relireLe": "2026-12-20"},
   {"page": "/de/", "chiffre": "Einbürgerungstest 2027: keine Änderung beschlossen (33 Fragen, 17, 25 €) ; vaut aussi pour /en/, /tr/, /ar/", "source": "EinbTestV, gesetze-im-internet.de ; BAMF Gesamtfragenkatalog", "relireLe": "2027-01-15"},
   {"page": "/de/einbuergerung-kosten/", "chiffre": "Einbürgerung Kosten 2027: 255 € / 51 € unverändert ; vaut aussi pour /en/german-citizenship-fees/", "source": "§ 38 StAG, gesetze-im-internet.de", "relireLe": "2027-01-15"},
-  {"page": "/de/einbuergerungstest-fragen/", "chiffre": "Frage 75 (Staatsoberhaupt) : fin du mandat du Bundespräsident en mars 2027, réponse et catalogue BAMF à relire", "source": "BAMF Gesamtfragenkatalog (Stand)", "relireLe": "2027-03-20"}
+  {"page": "/de/einbuergerungstest-fragen/", "chiffre": "Frage 75 (Staatsoberhaupt) : fin du mandat du Bundespräsident en mars 2027, réponse et catalogue BAMF à relire", "source": "BAMF Gesamtfragenkatalog (Stand)", "relireLe": "2027-03-20"},
+  {"page": "/de/blaue-karte-gehalt-2027/", "chiffre": "Bekanntmachung BMI § 18g Abs. 7 pour 2027 (53.100 € / 48.108,60 €) : à lire au Bundesanzeiger, citer comme source et retirer la phrase « lag am 17. Dezember 2026 noch nicht vor » ; vaut aussi pour /en/eu-blue-card-germany-salary-2027/", "source": "bundesanzeiger.de, Bekanntmachung zu § 18g AufenthG (2026 : BAnz AT 18.12.2025 B3)", "relireLe": "2026-12-20"}
 ]
