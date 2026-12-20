@@ -91,5 +91,8 @@ describe('catalogue', () => {
     expect(t.filter((f) => f.l === 'BY')).toHaveLength(3); expect(t.filter((f) => f.l && f.l !== 'BY')).toHaveLength(0);
     expect(probetest('BY', 7).map((f) => f.id)).toEqual(t.map((f) => f.id));
   });
+  it('chaque Land : 33 questions dont exactement 3 du Land (§ 1 Abs. 2 EinbTestV), quel que soit le tirage', () => {
+    for (const l of LAENDER) for (const seed of [1, 2, 99991]) { const t = probetest(l.code, seed); expect(t).toHaveLength(33); expect(t.filter((f) => f.l === l.code)).toHaveLength(3); expect(t.filter((f) => !f.l)).toHaveLength(30); }
+  });
   it('17 bonnes réponses suffisent', () => { expect(bestanden(17)).toBe(true); expect(bestanden(16)).toBe(false); });
 });
