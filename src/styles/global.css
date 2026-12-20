@@ -153,4 +153,8 @@ main [data-bandeau] nav[aria-label] a:not(#z) { text-decoration: none; } main [d
 header nav[aria-label] .nav-dropdown-panel :is(a, span):not(#z) { color: #0F172A !important; }
 @media (max-width: 767px) {
   [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; inset-inline-start: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+  /* L'indice prend la place de la marge du haut : sinon marge + indice = 49 px de blanc avant le tableau (check-layout, 85 trous). */
+  [data-indice-defilement] { margin-top: 0 !important; }
+  /* Deux tableaux à la suite : la marge du bas du premier s'ajoute encore à l'indice du second. */
+  :is(table, .overflow-x-auto) + [data-indice-defilement] { margin-top: -.5rem !important; }
 }
