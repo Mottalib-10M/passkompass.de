@@ -6,6 +6,9 @@ on:
   push:
     branches: ['main']
   workflow_dispatch:
+  # Bascule d'année : le simulateur Blaue Karte propose l'année du jour du build (seuils 2027 dès le 1er janvier).
+  schedule:
+    - cron: '15 0 1,2 1 *'
   workflow_run:
     workflows: ['Quellen prüfen']
     types: [completed]

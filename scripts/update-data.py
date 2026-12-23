@@ -62,7 +62,11 @@ def text_of(raw, ctype, url):
         s = m.group(0) if m else s
         s = re.sub(r'<(script|style|nav|header|footer)\b.*?</\1>', ' ', s, flags=re.S | re.I)
     s = re.sub(r'<[^>]+>', ' ', s)
-    return re.sub(r'\s+', ' ', html.unescape(s)).strip()
+    s = re.sub(r'\s+', ' ', html.unescape(s)).strip()
+    if 'bamf.de' in url:
+        # Date de la page et « Aktuell wertet das Bundesamt Tests bis Prüfungsdatum … aus » changent chaque semaine sans que rien de repris par le site ne change.
+        s = re.sub(r'(Datum:|Prüfungsdatum)\s*\d{1,2}\.\d{1,2}\.\d{4}', r'\1', s)
+    return s
 
 
 def pdf_text(raw):
@@ -86,7 +90,14 @@ def main():
         url = src['url']
         try:
             raw, ctype = fetch(url)
+            # Page de maintenance servie en 200 (DRV, fêtes de fin d'année) : source non lue, pas « texte changé ».
+            if 'Internetseiten sind vorübergehend nicht erreichbar'.encode() in raw: raise RuntimeError('Wartungsseite')
         except Exception as e:  # une source injoignable ne bloque pas les autres
+            if key in NUR_ERREICHBAR and getattr(e, 'code', None) in (401, 403, 429):
+                # Le serveur répond mais refuse les robots (service.berlin.de, page lue au navigateur le 2026-12-24) :
+                # la page existe, et le site n'en reprend aucun chiffre.
+                new[key] = {'url': url, 'nur_erreichbarkeit': True}
+                continue
             errors.append(f'{key}: {url} nicht erreichbar ({e})')
             prev = old['quellen'].get(key)
             if prev:

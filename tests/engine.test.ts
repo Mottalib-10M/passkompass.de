@@ -96,3 +96,14 @@ describe('catalogue', () => {
   });
   it('17 bonnes réponses suffisent', () => { expect(bestanden(17)).toBe(true); expect(bestanden(16)).toBe(false); });
 });
+
+// 2026-12-24 : l'année proposée par défaut suit le jour du build (bascule au 1er janvier, sans intervention).
+import { blauJahr } from '../src/lib/tool-specs';
+describe('Blaue Karte : année par défaut selon la date', () => {
+  it('2026 jusqu’au 31 décembre 2026, 2027 dès le 1er janvier 2027', () => {
+    expect(blauJahr('2026-12-24', [2026, 2027])).toBe(2026);
+    expect(blauJahr('2026-12-31', [2026, 2027])).toBe(2026);
+    expect(blauJahr('2027-01-01', [2026, 2027])).toBe(2027);
+    expect(blauJahr('2027-06-30', [2026, 2027])).toBe(2027);
+  });
+});

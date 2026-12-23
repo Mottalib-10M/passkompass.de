@@ -13,6 +13,9 @@ import { LAST_UPDATED } from '../data/site-config';
 
 export type Args = Record<string, number | string>;
 const HEUTE = LAST_UPDATED.slice(0, 7);
+/** Année des seuils Blaue Karte proposée par défaut : celle du jour du build (deploy.yml reconstruit les 1er et 2 janvier). */
+export const blauJahr = (tag: string, jahre: number[]) => jahre.filter((j) => `${j}-01-01` <= tag).at(-1) ?? jahre[0];
+const BAUTAG = typeof __BUILD_DAY__ !== 'undefined' ? __BUILD_DAY__ : new Date().toISOString().slice(0, 10);
 /** Texte dans la langue ; le turc et l'arabe retombent sur l'anglais quand ils ne sont pas donnés. */
 const T = (l: Lang, de: string, en: string, tr?: string, ar?: string) => (l === 'de' ? de : l === 'tr' ? tr ?? en : l === 'ar' ? ar ?? en : en);
 const n = (v: V, k: string) => Number(v[k]) || 0;
@@ -176,8 +179,8 @@ function blau(l: Lang, arg?: Args): ToolSpec {
   return {
     inputs: [
       { id: 'g', label: T(l, 'Bruttojahresgehalt laut Vertrag', 'Gross annual salary in the contract'), def: Number(arg?.g ?? 52000), max: 1000000, unit: '€' },
-      // Année des seuils : 2027 dès janvier 2027 (HEUTE = mois de mise à jour), 2026 reste choisissable.
-      { kind: 'choice', id: 'jahr', label: T(l, 'Grenzen für das Jahr', 'Thresholds for the year'), def: String(arg?.jahr ?? (HEUTE >= `${S27.jahr}-01` ? S27.jahr : S.jahr)), options: [S, S27].map((x) => ({ value: String(x.jahr), label: String(x.jahr) })) },
+      // Année des seuils : 2027 dès le 1er janvier 2027 (jour du build), 2026 reste choisissable.
+      { kind: 'choice', id: 'jahr', label: T(l, 'Grenzen für das Jahr', 'Thresholds for the year'), def: String(arg?.jahr ?? blauJahr(BAUTAG, [S.jahr, S27.jahr])), options: [S, S27].map((x) => ({ value: String(x.jahr), label: String(x.jahr) })) },
       { kind: 'choice', id: 'eng', label: T(l, 'Engpassberuf oder Abschluss vor höchstens 3 Jahren?', 'Shortage occupation or degree at most 3 years old?'), def: String(arg?.eng ?? 'nein'), options: [{ value: 'ja', label: T(l, 'Ja', 'Yes') }, { value: 'nein', label: T(l, 'Nein', 'No') }] },
     ],
     run: (v) => {

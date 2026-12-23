@@ -12,6 +12,8 @@ export const YEAR = 2026;
 export const SITE_FOUNDED = '2026';
 /** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
 export { date as LAST_UPDATED } from './date-maj.json';
+/** Dernière relecture complète des sources officielles (scripts/update-data.py) : date « Gesetze geprüft am ». */
+export { geprueft_am as GEPRUEFT_AM } from './quellen-stand.json';
 /** Date de mise en ligne : ne bouge plus. */
 export const DATE_PUBLISHED = '2026-10-22';
 export const AUTHOR_NAME = 'Radif Partners';
