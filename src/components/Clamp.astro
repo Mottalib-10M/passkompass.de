@@ -9,7 +9,8 @@ import type { Locale } from '../i18n/routes';
 interface Props { text: string; lang: Locale; id: string; sentences?: number; class?: string }
 const { text, lang, id, sentences = 1, class: cls = '' } = Astro.props;
 // Coupe entre deux phrases : ponctuation finale, espace, puis majuscule. « 7,5 % » ne coupe pas.
-const parts = text.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+// Ni « am 6. Oktober », ni « St. Louis », ni « 4 p.m. Eastern » : ce point ne finit pas la phrase.
+const parts = text.split(/(?<=[.!?])(?<!\b(?:St|Mr|Mrs|Dr|Nr|nr|Art|Abs|U\.S|D\.C|D\.L|W|W\. P|Donald J|d.A)\.)\s+(?=\p{Lu})(?!(?<=\d\.\s+)(?:Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)(?!(?<=[ap]\.m\.\s+)(?:Eastern|ET|PT)\b)/u);
 const head = parts.slice(0, sentences).join(' ').trim();
 const rest = parts.slice(sentences).join(' ').trim();
 ---
